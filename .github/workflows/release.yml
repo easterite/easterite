@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            asset: easterite-windows-x64.exe
+            src: src-tauri/target/release/easterite.exe
+            target: ""
+          - os: macos-latest
+            asset: easterite-macos-universal
+            src: src-tauri/target/universal-apple-darwin/release/easterite
+            target: universal-apple-darwin
+          - os: ubuntu-latest
+            asset: easterite-linux-x64
+            src: src-tauri/target/release/easterite
+            target: ""
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target == 'universal-apple-darwin' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+
+      - run: npm ci
+
+      - name: Run Rust tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build binary
+        run: |
+          if [ -n "${{ matrix.target }}" ]; then
+            npx tauri build --no-bundle --target ${{ matrix.target }}
+          else
+            npx tauri build --no-bundle
+          fi
+        shell: bash
+
+      - name: Stage and smoke-test MCP binary
+        run: |
+          cp "${{ matrix.src }}" "${{ matrix.asset }}"
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize"}\n' | "./${{ matrix.asset }}" --mcp | grep -q '"serverInfo"'
+        shell: bash
+
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          files: ${{ matrix.asset }}
