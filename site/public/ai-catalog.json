@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ard.dev/schema/v1/ai-catalog.json",
+  "name": "Easterite",
+  "description": "Local MCP server that checks changed files for secrets, circular imports, duplicate code blocks, and impacted callers, then logs receipts to .easterite/runs.jsonl.",
+  "url": "https://easterite.pages.dev/",
+  "documentation_url": "https://github.com/gozajpeg/easterite",
+  "license": "Apache-2.0",
+  "resources": [
+    {
+      "name": "Easterite MCP",
+      "type": "mcp-server",
+      "url": "https://github.com/gozajpeg/easterite"
+    },
+    {
+      "name": "LLMs Guide",
+      "type": "documentation",
+      "url": "https://easterite.pages.dev/llms.txt"
+    }
+  ]
+}

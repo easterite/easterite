@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --bg-base: #060608;
+  --nav-bg: rgba(20, 20, 24, 0.86);
+  --nav-bg-scrolled: rgba(20, 20, 24, 0.96);
+  --surface-card: linear-gradient(145deg, rgba(26, 26, 32, 0.92), rgba(19, 19, 24, 0.88));
+  --surface-card-hover: linear-gradient(145deg, rgba(32, 32, 39, 0.96), rgba(22, 22, 28, 0.92));
+  --surface-flat: #16161b;
+  --surface-active: rgba(46, 46, 56, 0.85);
+  --border-main: rgba(63, 63, 74, 0.9);
+  --border-soft: rgba(50, 50, 60, 0.75);
+  --ink-strong: #f4f4f5;
+  --ink-body: #d4d4d8;
+  --ink-muted: #a1a1aa;
+  --accent-ink: #fbbf24;
+  --footer-bg: rgba(16, 16, 20, 0.72);
+}
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lowpoly-bg {
+  position: relative;
+  background-color: var(--bg-base);
+}
+
+.poly-card {
+  background: var(--surface-card);
+  border-color: var(--border-main);
+}
+
+
+
+.ray-beam-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  height: 320px;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(245, 158, 11, 0.25) 16deg,
+    #fbbf24 34deg,
+    rgba(245, 158, 11, 0.25) 52deg,
+    transparent 70deg,
+    transparent 180deg,
+    rgba(245, 158, 11, 0.25) 196deg,
+    #fbbf24 214deg,
+    rgba(245, 158, 11, 0.25) 232deg,
+    transparent 250deg,
+    transparent 360deg
+  );
+}
+
+.wave-crest {
+  animation: waveSlide 1.4s linear infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .wave-crest {
+    animation: none;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #32323a transparent;
+}

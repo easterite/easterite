@@ -23,28 +23,24 @@ struct JsonRpcReq {
 struct AuditArgs {
     repo_path: String,
     changed_files: Vec<String>,
-    #[serde(default)]
-    summary: Option<String>,
-    #[serde(default)]
-    agent: Option<String>,
+    summary: String,
+    agent: String,
 }
 
 #[derive(Debug, Serialize)]
 struct AuditSnapshot {
     timestamp_unix: u64,
     duration_ms: u128,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    summary: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    agent: Option<String>,
+    summary: String,
+    agent: String,
     blast_radius: math::graph::BlastRadiusReport,
     cycles: Vec<Vec<String>>,
     duplicates: Vec<math::duplicates::DuplicateFinding>,
     secrets: Vec<math::secrets::SecretFinding>,
 }
 
-fn clean_opt(s: Option<String>, max_chars: usize) -> Option<String> {
-    let trimmed = s?.trim().to_string();
+fn clean_req(s: &str, max_chars: usize) -> Option<String> {
+    let trimmed = s.trim();
     if trimmed.is_empty() {
         return None;
     }
@@ -68,11 +64,14 @@ fn run_audit(args: AuditArgs) -> Result<AuditSnapshot, String> {
         .map(|d| d.as_secs())
         .unwrap_or(0);
 
+    let summary = clean_req(&args.summary, 200).ok_or_else(|| "summary must not be empty".to_string())?;
+    let agent = clean_req(&args.agent, 40).ok_or_else(|| "agent must not be empty".to_string())?;
+
     let snapshot = AuditSnapshot {
         timestamp_unix,
         duration_ms: start.elapsed().as_millis(),
-        summary: clean_opt(args.summary, 200),
-        agent: clean_opt(args.agent, 40),
+        summary,
+        agent,
         blast_radius,
         cycles,
         duplicates,
@@ -159,10 +158,10 @@ fn handle_request(line: &str) -> Option<Value> {
                             "type": "array",
                             "items": { "type": "string" }
                         },
-                        "summary": { "type": "string", "description": "Optional 1-line note of what changed." },
-                        "agent": { "type": "string", "description": "Optional agent name (e.g. antigravity, claude, codex)." }
+                        "summary": { "type": "string", "description": "1-line note of what changed." },
+                        "agent": { "type": "string", "description": "Agent name (e.g. antigravity, claude, codex)." }
                     },
-                    "required": ["repo_path", "changed_files"]
+                    "required": ["repo_path", "changed_files", "summary", "agent"]
                 }
             }]
         })),

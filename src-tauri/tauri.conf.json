@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Easterite: AI Code Audit Viewer",
+        "title": "Easterite",
         "width": 1200,
         "height": 760,
         "minWidth": 900,
