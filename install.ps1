@@ -7,3 +7,4 @@ New-Item -ItemType Directory -Force -Path $binDir | Out-Null
 Write-Host "Downloading Easterite..."
 Invoke-WebRequest -Uri $url -OutFile $binPath -UseBasicParsing
 & $binPath init --yes
+Write-Host "Easterite installed."

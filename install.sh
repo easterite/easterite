@@ -20,3 +20,4 @@ echo "Downloading Easterite ($ASSET)..."
 curl -fsSL -o "$BIN_PATH" "$URL"
 chmod +x "$BIN_PATH"
 "$BIN_PATH" init --yes
+echo "Easterite installed."
