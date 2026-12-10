@@ -101,3 +101,11 @@
   scrollbar-width: thin;
   scrollbar-color: #32323a transparent;
 }
+
+
+
+[filter="url(#amber-grain)"],
+[filter="url(#ray-glow)"] {
+  transform: translateZ(0);
+}
+

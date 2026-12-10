@@ -44,12 +44,12 @@ export default function App() {
         <defs>
           <filter id="ray-glow" x="-15%" y="-15%" width="130%" height="130%">
             <feGaussianBlur stdDeviation="8" result="glow" />
-            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="noise" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="1" seed="7" result="noise" />
             <feColorMatrix type="matrix" in="noise" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.75 0.35" result="grainMask" />
             <feComposite in="glow" in2="grainMask" operator="in" />
           </filter>
           <filter id="amber-grain">
-            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="n" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="7" result="n" />
             <feColorMatrix type="saturate" values="0" in="n" result="g" />
             <feComponentTransfer in="g">
               <feFuncR type="linear" slope="4" intercept="-1.5" />
