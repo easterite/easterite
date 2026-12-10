@@ -35,11 +35,20 @@ export default function LowPolyBackdrop() {
     const target = randPoint();
     const pos = { x: start.x, y: start.y };
     const vel = { x: 80, y: 40 };
+    const isMobile = (window.innerWidth || 0) < 768;
+    if (isMobile) {
+      if (gradRef.current) {
+        gradRef.current.setAttribute('cx', '800');
+        gradRef.current.setAttribute('cy', '480');
+      }
+      return;
+    }
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     let mode = 'idle';
     let lastMoveAt = 0;
     let lastNow = performance.now();
     let raf = 0;
+    let visible = true;
 
     const pickTarget = () => {
       const p = randPoint();
@@ -75,22 +84,7 @@ export default function LowPolyBackdrop() {
         gradRef.current.setAttribute('cx', pos.x.toFixed(1));
         gradRef.current.setAttribute('cy', pos.y.toFixed(1));
       }
-      let visible = true;
-    const io = typeof IntersectionObserver !== 'undefined' && svgRef.current
-      ? new IntersectionObserver(([entry]) => {
-          visible = entry.isIntersecting;
-          if (visible && !raf) {
-            last = performance.now();
-            raf = requestAnimationFrame(tick);
-          } else if (!visible && raf) {
-            cancelAnimationFrame(raf);
-            raf = 0;
-          }
-        })
-      : null;
-    if (io && svgRef.current) io.observe(svgRef.current);
-
-    raf = requestAnimationFrame(tick);
+      if (visible) raf = requestAnimationFrame(tick);
     };
 
     const onMove = (e) => {
@@ -113,12 +107,11 @@ export default function LowPolyBackdrop() {
       pickTarget();
     };
 
-    let visible = true;
     const io = typeof IntersectionObserver !== 'undefined' && svgRef.current
       ? new IntersectionObserver(([entry]) => {
           visible = entry.isIntersecting;
           if (visible && !raf) {
-            last = performance.now();
+            lastNow = performance.now();
             raf = requestAnimationFrame(tick);
           } else if (!visible && raf) {
             cancelAnimationFrame(raf);
@@ -154,12 +147,18 @@ export default function LowPolyBackdrop() {
           <feColorMatrix type="matrix" in="noise" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.75 0.35" result="grainMask" />
           <feComposite in="glow" in2="grainMask" operator="in" />
         </filter>
+        <filter id="crack-reflect-mobile" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="8" />
+        </filter>
         <filter id="crack-bloom" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="4" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
+        </filter>
+        <filter id="crack-reflect-mobile" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="8" />
         </filter>
         <radialGradient ref={gradRef} id="crack-edge-glow" gradientUnits="userSpaceOnUse" cx="800" cy="500" r="460">
           <stop offset="0%" stopColor="#fef3c7" stopOpacity="1" />

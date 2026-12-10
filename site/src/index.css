@@ -111,3 +111,15 @@
 section {
   contain: layout style;
 }
+
+@media (max-width: 767px) {
+  main [filter="url(#amber-grain)"] {
+    display: none;
+  }
+  main [filter="url(#ray-glow)"] {
+    filter: url(#ray-glow-mobile);
+  }
+  main [filter="url(#crack-reflect)"] {
+    filter: url(#crack-reflect-mobile);
+  }
+}

@@ -111,29 +111,39 @@ export default function LandingPage() {
 
     let cachedContentH = 0;
     let cachedVh = window.innerHeight || 1;
-    let cachedRatio = (window.innerWidth || 0) >= 640 ? 0.91 : 0.9;
+    let cachedRatio = 0.91;
+    let isDesktop = (window.innerWidth || 0) >= 768;
 
     const syncHeights = () => {
       if (!sheetRef.current || !innerRef.current) return;
       cachedVh = window.innerHeight || 1;
-      cachedRatio = (window.innerWidth || 0) >= 640 ? 0.91 : 0.9;
+      isDesktop = (window.innerWidth || 0) >= 768;
+      if (!isDesktop) {
+        sheetRef.current.style.height = '';
+        innerRef.current.style.transform = '';
+        if (rayRef.current) {
+          rayRef.current.style.opacity = '0';
+          rayRef.current.style.visibility = 'hidden';
+        }
+        if (heroContentRef.current) heroContentRef.current.style.opacity = '1';
+        return;
+      }
       const panelH = cachedVh * cachedRatio;
       cachedContentH = innerRef.current.scrollHeight;
       sheetRef.current.style.height = `${Math.max(panelH, cachedContentH)}px`;
     };
 
     const updateFromScroll = () => {
-      if (!sheetRef.current || reduced) return 0;
+      if (!isDesktop || !sheetRef.current || reduced) return 0;
       const vh = cachedVh;
-      const ratio = cachedRatio;
       const top = sheetRef.current.getBoundingClientRect().top;
       const progress = Math.min(1, Math.max(0, (vh - top) / vh));
       const raw = Math.min(1, Math.max(0, (progress - 0.5) / 0.3));
 
       if (innerRef.current) {
-        const panelH = vh * ratio;
+        const panelH = vh * cachedRatio;
         const maxScroll = Math.max(0, cachedContentH - panelH);
-        const pinnedOffset = Math.min(maxScroll, Math.max(0, vh * (1 - ratio) - top));
+        const pinnedOffset = Math.min(maxScroll, Math.max(0, vh * (1 - cachedRatio) - top));
         innerRef.current.style.transform = `translate3d(0, ${(-pinnedOffset).toFixed(1)}px, 0)`;
       }
 
@@ -142,6 +152,7 @@ export default function LandingPage() {
 
     const tick = () => {
       raf = 0;
+      if (!isDesktop) return;
       target = updateFromScroll();
       if (!rayRef.current) return;
       current += (target - current) * 0.14;
@@ -156,6 +167,7 @@ export default function LandingPage() {
     };
 
     const onScroll = () => {
+      if (!isDesktop) return;
       if (!raf) raf = requestAnimationFrame(tick);
     };
 
@@ -187,7 +199,7 @@ export default function LandingPage() {
       <div className="relative w-full">
       {/* Pinned 100vh Hero */}
       <section
-        className="sticky top-0 z-0 overflow-hidden min-h-screen flex flex-col justify-center bg-[#060608] pt-24 pb-16"
+        className="md:sticky md:top-0 z-0 overflow-hidden min-h-screen flex flex-col justify-center bg-[#060608] pt-24 pb-16"
         style={{ borderColor: 'var(--border-soft)' }}
       >
         <LowPolyBackdrop />
@@ -198,7 +210,7 @@ export default function LandingPage() {
           className="pointer-events-none absolute inset-0 z-20 bg-[#f59e0b]"
           style={{ opacity: 0, visibility: "hidden" }}
         >
-          <svg aria-hidden="true" className="h-full w-full opacity-25 mix-blend-soft-light">
+          <svg aria-hidden="true" className="hidden md:block h-full w-full opacity-25 mix-blend-soft-light">
             <rect width="100%" height="100%" filter="url(#amber-grain)" />
           </svg>
         </div>
@@ -218,10 +230,10 @@ export default function LandingPage() {
       {/* Curved rising sheet: pins at 10vh (90% scrolled up) while WhySection scrolls inside */}
       <div ref={sheetRef} className="relative z-10">
         <div
-          className="sticky top-[10vh] h-[90vh] overflow-hidden rounded-t-[40px] sm:rounded-t-[72px] border-t bg-[#060608]"
+          className="md:sticky md:top-[10vh] md:h-[90vh] md:overflow-hidden rounded-t-[40px] sm:rounded-t-[72px] border-t bg-[#060608]"
           style={{ borderColor: 'var(--border-main)', boxShadow: '0 -24px 60px rgba(0, 0, 0, 0.65)' }}
         >
-          <div ref={innerRef} className="will-change-transform">
+          <div ref={innerRef} className="md:will-change-transform">
             <WhySection />
           </div>
         </div>
