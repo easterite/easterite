@@ -6,11 +6,19 @@
     <td>
       <h1>Easterite</h1>
       <p>Get a receipt for every file your AI agent edits. Checks for secrets, circular imports, near-duplicates, and 2-hop callers (<code>MCP</code> + <code>Tauri</code>).</p>
+      <p>
+        <a href="https://github.com/gozajpeg/easterite/actions/workflows/test.yml"><img src="https://github.com/gozajpeg/easterite/actions/workflows/test.yml/badge.svg" alt="CI" /></a>
+        <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square" alt="license" /></a>
+        <a href="https://github.com/gozajpeg"><img src="https://img.shields.io/badge/author-gozajpeg-blue.svg?style=flat-square" alt="author" /></a>
+      </p>
     </td>
   </tr>
 </table>
 
 Easterite runs right after an AI edits code, checks the live working tree, and saves a receipt to `.easterite/runs.jsonl`.
+## Website
+
+<a href="https://easterite.pages.dev"><img src="assets/easterite.svg" width="100" alt="Easterite Website" /></a>
 
 ## What it checks
 
@@ -69,6 +77,7 @@ npm install
 cargo test --manifest-path src-tauri/Cargo.toml
 npm run tauri build -- --no-bundle
 ```
+
 
 ## License
 
