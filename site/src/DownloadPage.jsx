@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Check, Copy, Download } from 'lucide-react';
 
 function WindowsIcon({ className }) {
@@ -25,6 +25,9 @@ function LinuxIcon({ className }) {
   );
 }
 
+// Add new releases at the top (e.g. ['v0.1.1', 'v0.1.0']) to stack version buttons automatically
+const RELEASES = ['v0.1.0'];
+
 const DESKTOP_OS = [
   {
     id: 'windows', rayGrad: 'url(#dl-ray-win)',
@@ -33,9 +36,11 @@ const DESKTOP_OS = [
     bg: '#08101c',
     border: 'rgba(96, 165, 250, 0.25)',
     glow: 'linear-gradient(180deg, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0.02) 100%)',
-    buttons: [
-      { label: 'Windows x64 (.exe)', href: 'https://github.com/gozajpeg/easterite/releases/latest/download/easterite-windows-x64.exe' },
-    ],
+    buttons: RELEASES.map((v) => ({
+      label: `Windows ${v}`,
+      filename: `easterite-${v}-windows-x64.exe`,
+      href: `https://github.com/gozajpeg/easterite/releases/download/${v}/easterite-windows-x64.exe`,
+    })),
   },
   {
     id: 'macos', rayGrad: 'url(#dl-ray-mac)',
@@ -44,9 +49,11 @@ const DESKTOP_OS = [
     bg: '#101014',
     border: 'rgba(212, 212, 216, 0.22)',
     glow: 'linear-gradient(180deg, rgba(212, 212, 216, 0.11) 0%, rgba(212, 212, 216, 0.02) 100%)',
-    buttons: [
-      { label: 'Universal Binary', href: 'https://github.com/gozajpeg/easterite/releases/latest/download/easterite-macos-universal' },
-    ],
+    buttons: RELEASES.map((v) => ({
+      label: `macOS ${v}`,
+      filename: `easterite-${v}-macos-universal`,
+      href: `https://github.com/gozajpeg/easterite/releases/download/${v}/easterite-macos-universal`,
+    })),
   },
   {
     id: 'linux', rayGrad: 'url(#dl-ray-linux)',
@@ -55,9 +62,11 @@ const DESKTOP_OS = [
     bg: '#140f06',
     border: 'rgba(251, 191, 36, 0.25)',
     glow: 'linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0.02) 100%)',
-    buttons: [
-      { label: 'Linux x64', href: 'https://github.com/gozajpeg/easterite/releases/latest/download/easterite-linux-x64' },
-    ],
+    buttons: RELEASES.map((v) => ({
+      label: `Linux ${v}`,
+      filename: `easterite-${v}-linux-x64`,
+      href: `https://github.com/gozajpeg/easterite/releases/download/${v}/easterite-linux-x64`,
+    })),
   },
 ];
 
@@ -214,7 +223,7 @@ export default function DownloadPage() {
                     <a
                       key={btn.label}
                       href={btn.href}
-                      download
+                      download={btn.filename}
                       className="inline-flex h-9 items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-white/[0.04] px-3 font-mono text-[11.5px] text-white transition-colors hover:border-white/20 hover:bg-white/[0.09]"
                     >
                       <span>{btn.label}</span>
