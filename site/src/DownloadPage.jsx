@@ -34,8 +34,7 @@ const DESKTOP_OS = [
     border: 'rgba(96, 165, 250, 0.25)',
     glow: 'linear-gradient(180deg, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0.02) 100%)',
     buttons: [
-      { label: '.exe', href: 'https://github.com/gozajpeg/easterite/releases/latest' },
-      { label: '.msi', href: 'https://github.com/gozajpeg/easterite/releases/latest' },
+      { label: 'Windows x64 (.exe)', href: 'https://github.com/gozajpeg/easterite/releases/latest/download/easterite-windows-x64.exe' },
     ],
   },
   {
@@ -46,8 +45,7 @@ const DESKTOP_OS = [
     border: 'rgba(212, 212, 216, 0.22)',
     glow: 'linear-gradient(180deg, rgba(212, 212, 216, 0.11) 0%, rgba(212, 212, 216, 0.02) 100%)',
     buttons: [
-      { label: 'Apple Silicon (.dmg)', href: 'https://github.com/gozajpeg/easterite/releases/latest' },
-      { label: 'Intel (.dmg)', href: 'https://github.com/gozajpeg/easterite/releases/latest' },
+      { label: 'Universal Binary', href: 'https://github.com/gozajpeg/easterite/releases/latest/download/easterite-macos-universal' },
     ],
   },
   {
@@ -58,8 +56,7 @@ const DESKTOP_OS = [
     border: 'rgba(251, 191, 36, 0.25)',
     glow: 'linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0.02) 100%)',
     buttons: [
-      { label: '.AppImage', href: 'https://github.com/gozajpeg/easterite/releases/latest' },
-      { label: '.deb', href: 'https://github.com/gozajpeg/easterite/releases/latest' },
+      { label: 'Linux x64', href: 'https://github.com/gozajpeg/easterite/releases/latest/download/easterite-linux-x64' },
     ],
   },
 ];
@@ -217,8 +214,7 @@ export default function DownloadPage() {
                     <a
                       key={btn.label}
                       href={btn.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      download
                       className="inline-flex h-9 items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-white/[0.04] px-3 font-mono text-[11.5px] text-white transition-colors hover:border-white/20 hover:bg-white/[0.09]"
                     >
                       <span>{btn.label}</span>
