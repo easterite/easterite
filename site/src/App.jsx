@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { ExternalLink, Menu, X } from 'lucide-react';
-const LandingPage = lazy(() => import('./LandingPage.jsx'));
+import LandingPage from './LandingPage.jsx';
 import Footer from './Footer.jsx';
 const DownloadPage = lazy(() => import('./DownloadPage.jsx'));
 const ChangelogPage = lazy(() => import('./ChangelogPage.jsx'));
@@ -174,8 +174,8 @@ export default function App() {
       </header>
 
       <main className="relative z-10 flex-1">
+        {page === 'home' && <LandingPage />}
         <Suspense fallback={null}>
-          {page === 'home' && <LandingPage />}
           {page === 'download' && <DownloadPage />}
           {page === 'changelog' && <ChangelogPage />}
           {page === 'privacy' && <PrivacyPage />}

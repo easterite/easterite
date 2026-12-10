@@ -104,8 +104,10 @@
 
 
 
-[filter="url(#amber-grain)"],
-[filter="url(#ray-glow)"] {
+[filter="url(#amber-grain)"] {
   transform: translateZ(0);
 }
 
+section {
+  contain: layout style;
+}

@@ -4,12 +4,12 @@ const YES_REASONS = [
   'You work across multiple conversations. Long chats hit limits or get messy, and a new one starts with no memory. Receipts carry the context over.',
   "You're watching token costs. Checking only the edited files uses far fewer tokens than re-reading everything.",
   'You want the AI to verify its own work. It can confirm its previous edits are still correct before building on them.',
-  'You switch between AI tools. Receipts live outside any one chat, so any agent can pick up where the last one stopped.'
+  'You switch between AI tools. Receipts live outside any one chat, so any agent can pick up where the last one stopped.',
 ];
 
 const NO_REASONS = [
-  "Your project is tiny. Re-reading a few files costs almost nothing.",
-  "You already keep good notes or use Git. A commit history or a handoff note may be enough for you.",
+  'Your project is tiny. Re-reading a few files costs almost nothing.',
+  'You already keep good notes or use Git. A commit history or a handoff note may be enough for you.',
   "You finish tasks in one conversation. If nothing needs to carry over, there's nothing to remember.",
   "You prefer minimal setup. It's one more MCP server to install.",
 ];
@@ -63,8 +63,9 @@ export default function MustSection() {
               />
             </svg>
             <div
-              className="relative z-10 h-full overflow-hidden rounded-2xl bg-[#0b120e] p-6 sm:p-8"
+              className="relative z-10 overflow-hidden rounded-2xl border bg-[#0b120e] p-6 sm:p-8 md:h-[520px]"
               style={{
+                borderColor: 'rgba(255, 255, 255, 0.1)',
                 backgroundImage: 'linear-gradient(180deg, rgba(134, 239, 172, 0.05) 0%, rgba(134, 239, 172, 0.01) 100%)',
               }}
             >
@@ -95,7 +96,7 @@ export default function MustSection() {
                 rx="16"
                 fill="none"
                 stroke="url(#must-ray-green)"
-                strokeWidth="1.25"
+                strokeWidth="1.4"
               />
             </svg>
           </div>
@@ -119,8 +120,9 @@ export default function MustSection() {
               />
             </svg>
             <div
-              className="relative z-10 h-full overflow-hidden rounded-2xl bg-[#130b0d] p-6 sm:p-8"
+              className="relative z-10 overflow-hidden rounded-2xl border bg-[#130b0d] p-6 sm:p-8 md:h-[520px]"
               style={{
+                borderColor: 'rgba(255, 255, 255, 0.1)',
                 backgroundImage: 'linear-gradient(180deg, rgba(252, 165, 165, 0.05) 0%, rgba(252, 165, 165, 0.01) 100%)',
               }}
             >
@@ -151,7 +153,7 @@ export default function MustSection() {
                 rx="16"
                 fill="none"
                 stroke="url(#must-ray-red)"
-                strokeWidth="1.25"
+                strokeWidth="1.4"
               />
             </svg>
           </div>

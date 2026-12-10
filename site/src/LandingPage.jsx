@@ -1,10 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download } from 'lucide-react';
 import LowPolyBackdrop from './assets/designs/LowPolyBackdrop.jsx';
-const WhySection = lazy(() => import('./WhySection.jsx'));
-const HowItWorksSection = lazy(() => import('./HowItWorksSection.jsx'));
-const MustSection = lazy(() => import('./MustSection.jsx'));
-const FaqSection = lazy(() => import('./FaqSection.jsx'));
+import WhySection from './WhySection.jsx';
+import HowItWorksSection from './HowItWorksSection.jsx';
+import MustSection from './MustSection.jsx';
+import FaqSection from './FaqSection.jsx';
 
 function RayInstallCta() {
   const spinnerRef = useRef(null);
@@ -109,28 +109,32 @@ export default function LandingPage() {
     let target = 0;
     let raf = 0;
 
+    let cachedContentH = 0;
+    let cachedVh = window.innerHeight || 1;
+    let cachedRatio = (window.innerWidth || 0) >= 640 ? 0.91 : 0.9;
+
     const syncHeights = () => {
-      if (!sheetRef.current || !innerRef.current || reduced) return;
-      const vh = window.innerHeight || 1;
-      const ratio = (window.innerWidth || 0) >= 640 ? 0.91 : 0.9;
-      const panelH = vh * ratio;
-      const contentH = innerRef.current.scrollHeight;
-      sheetRef.current.style.height = `${Math.max(panelH, contentH)}px`;
+      if (!sheetRef.current || !innerRef.current) return;
+      cachedVh = window.innerHeight || 1;
+      cachedRatio = (window.innerWidth || 0) >= 640 ? 0.91 : 0.9;
+      const panelH = cachedVh * cachedRatio;
+      cachedContentH = innerRef.current.scrollHeight;
+      sheetRef.current.style.height = `${Math.max(panelH, cachedContentH)}px`;
     };
 
-    const readTarget = () => {
+    const updateFromScroll = () => {
       if (!sheetRef.current || reduced) return 0;
-      const vh = window.innerHeight || 1;
+      const vh = cachedVh;
+      const ratio = cachedRatio;
       const top = sheetRef.current.getBoundingClientRect().top;
       const progress = Math.min(1, Math.max(0, (vh - top) / vh));
       const raw = Math.min(1, Math.max(0, (progress - 0.5) / 0.3));
 
       if (innerRef.current) {
-        const ratio = (window.innerWidth || 0) >= 640 ? 0.91 : 0.9;
         const panelH = vh * ratio;
-        const maxScroll = Math.max(0, innerRef.current.scrollHeight - panelH);
+        const maxScroll = Math.max(0, cachedContentH - panelH);
         const pinnedOffset = Math.min(maxScroll, Math.max(0, vh * (1 - ratio) - top));
-        innerRef.current.style.transform = `translateY(${(-pinnedOffset).toFixed(1)}px)`;
+        innerRef.current.style.transform = `translate3d(0, ${(-pinnedOffset).toFixed(1)}px, 0)`;
       }
 
       return raw * raw * (3 - 2 * raw);
@@ -138,6 +142,7 @@ export default function LandingPage() {
 
     const tick = () => {
       raf = 0;
+      target = updateFromScroll();
       if (!rayRef.current) return;
       current += (target - current) * 0.14;
       if (Math.abs(target - current) < 0.002) {
@@ -151,7 +156,6 @@ export default function LandingPage() {
     };
 
     const onScroll = () => {
-      target = readTarget();
       if (!raf) raf = requestAnimationFrame(tick);
     };
 
@@ -218,14 +222,14 @@ export default function LandingPage() {
           style={{ borderColor: 'var(--border-main)', boxShadow: '0 -24px 60px rgba(0, 0, 0, 0.65)' }}
         >
           <div ref={innerRef} className="will-change-transform">
-            <Suspense fallback={null}><WhySection /></Suspense>
+            <WhySection />
           </div>
         </div>
       </div>
       </div>
-      <Suspense fallback={null}><HowItWorksSection /></Suspense>
-      <Suspense fallback={null}><MustSection /></Suspense>
-      <Suspense fallback={null}><FaqSection /></Suspense>
+      <HowItWorksSection />
+      <MustSection />
+      <FaqSection />
     </div>
   );
 }

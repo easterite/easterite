@@ -18,7 +18,7 @@ export default function HowItWorksSection() {
       ([entry]) => {
         if (entry.isIntersecting) {
           setSrcLoaded(true);
-          video.play().then(() => setPlaying(true)).catch(() => { });
+          video.play().then(() => setPlaying(true)).catch(() => {});
         } else {
           video.pause();
           setPlaying(false);
@@ -35,7 +35,7 @@ export default function HowItWorksSection() {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
-      video.play().then(() => setPlaying(true)).catch(() => { });
+      video.play().then(() => setPlaying(true)).catch(() => {});
     } else {
       video.pause();
       setPlaying(false);
@@ -78,7 +78,7 @@ export default function HowItWorksSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 flex py-16 md:py-24 min-h-screen flex-col justify-center bg-[#060608] py-16 sm:py-20"
+      className="relative z-10 flex flex-col justify-center bg-[#060608] py-16 md:min-h-screen md:py-24"
     >
       <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0">
         <defs>
@@ -98,12 +98,10 @@ export default function HowItWorksSection() {
           How it works
         </h2>
 
-        <div className="relative mx-auto mt-10 w-fit max-w-full sm:mt-12">
+        <div className="relative mx-auto mt-10 w-full max-w-4xl sm:mt-12">
           {/* Grained ray radiating outside all 4 borders */}
           <svg
             aria-hidden="true"
-            width="100%"
-            height="100%"
             className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
           >
             <rect
@@ -119,21 +117,40 @@ export default function HowItWorksSection() {
             />
           </svg>
 
-          <div className="relative z-10 overflow-hidden rounded-2xl bg-[#0c0c10]">
+          <div
+            className="relative z-10 aspect-video w-full overflow-hidden rounded-2xl border bg-[#0c0c10]"
+            style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}
+          >
             <video
               ref={videoRef}
-              src={srcLoaded ? "./easterite-promo.mp4" : undefined}
+              src={srcLoaded ? './easterite-promo.mp4' : undefined}
               preload="metadata"
               autoPlay
               muted
               loop
               playsInline
               onClick={togglePlay}
-              className="block h-auto w-auto max-h-[68vh] max-w-full cursor-pointer"
+              className="block h-full w-full cursor-pointer object-cover"
             />
           </div>
 
-          </div>
+          {/* Crisp amber border stroke */}
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+          >
+            <rect
+              x="0.5"
+              y="0.5"
+              width="calc(100% - 1px)"
+              height="calc(100% - 1px)"
+              rx="16"
+              fill="none"
+              stroke="url(#how-ray-all)"
+              strokeWidth="1.4"
+            />
+          </svg>
+        </div>
 
         {/* Centered controls outside the video container */}
         <div className="mx-auto mt-5 flex w-fit items-center justify-center gap-3 rounded-full border border-white/[0.08] bg-[#0c0c10] px-4 py-2 text-zinc-300">
@@ -141,7 +158,7 @@ export default function HowItWorksSection() {
             type="button"
             onClick={togglePlay}
             aria-label={playing ? 'Pause' : 'Play'}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/[0.05] text-zinc-200 transition-colors hover:bg-white/[0.1] hover:text-amber-300"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/[0.05] text-zinc-200 transition-colors hover:bg-white/[0.1] hover:text-amber-300"
           >
             {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
           </button>
@@ -150,7 +167,7 @@ export default function HowItWorksSection() {
             type="button"
             onClick={toggleMute}
             aria-label={muted ? 'Unmute' : 'Mute'}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/[0.05] text-zinc-200 transition-colors hover:bg-white/[0.1] hover:text-amber-300"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/[0.05] text-zinc-200 transition-colors hover:bg-white/[0.1] hover:text-amber-300"
           >
             {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
           </button>
@@ -170,7 +187,7 @@ export default function HowItWorksSection() {
             type="button"
             onClick={handleFullscreen}
             aria-label="Fullscreen"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/[0.05] text-zinc-200 transition-colors hover:bg-white/[0.1] hover:text-amber-300"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/[0.05] text-zinc-200 transition-colors hover:bg-white/[0.1] hover:text-amber-300"
           >
             <Maximize className="h-4 w-4" />
           </button>
