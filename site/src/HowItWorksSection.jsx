@@ -102,7 +102,9 @@ export default function HowItWorksSection() {
           {/* Grained ray radiating outside all 4 borders */}
           <svg
             aria-hidden="true"
-            width="100%" height="100%" className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
+            width="100%"
+            height="100%"
+            className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
           >
             <rect
               x="0.5"
@@ -131,23 +133,7 @@ export default function HowItWorksSection() {
             />
           </div>
 
-          {/* Crisp amber border stroke */}
-          <svg
-            aria-hidden="true"
-            width="100%" height="100%" className="pointer-events-none absolute inset-0 z-20 h-full w-full"
-          >
-            <rect
-              x="0.5"
-              y="0.5"
-              width="calc(100% - 1px)"
-              height="calc(100% - 1px)"
-              rx="16"
-              fill="none"
-              stroke="url(#how-ray-all)"
-              strokeWidth="1.25"
-            />
-          </svg>
-        </div>
+          </div>
 
         {/* Centered controls outside the video container */}
         <div className="mx-auto mt-5 flex w-fit items-center justify-center gap-3 rounded-full border border-white/[0.08] bg-[#0c0c10] px-4 py-2 text-zinc-300">
