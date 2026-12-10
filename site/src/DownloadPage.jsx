@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Check, Copy, Download } from 'lucide-react';
 
 function WindowsIcon({ className }) {
