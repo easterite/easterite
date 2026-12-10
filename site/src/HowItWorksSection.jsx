@@ -102,7 +102,7 @@ export default function HowItWorksSection() {
           {/* Grained ray radiating outside all 4 borders */}
           <svg
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
+            width="100%" height="100%" className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
           >
             <rect
               x="0.5"
@@ -134,7 +134,7 @@ export default function HowItWorksSection() {
           {/* Crisp amber border stroke */}
           <svg
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+            width="100%" height="100%" className="pointer-events-none absolute inset-0 z-20 h-full w-full"
           >
             <rect
               x="0.5"
