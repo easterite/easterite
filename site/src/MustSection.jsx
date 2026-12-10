@@ -160,7 +160,7 @@ export default function MustSection() {
         </div>
 
         <p className="mt-8 text-center text-[18px] text-zinc-500">
-          The desktop app is completely optional — Easterite MCP runs standalone in your editor.
+          Easterite MCP runs standalone in your editor.
         </p>
       </div>
     </section>

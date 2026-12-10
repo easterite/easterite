@@ -5,7 +5,7 @@
 ## Overview
 - **What it does:** Checks changed files for common secret patterns, circular imports, duplicate code blocks, and impacted callers (`blast_radius`), then logs each run locally to `.easterite/runs.jsonl`.
 - **Privacy:** 100% local. No code or telemetry is sent to any external server.
-- **Desktop App:** Optional Tauri receipt viewer for reviewing edit history and impact graphs.
+- **Desktop App:** Tauri receipt viewer for reviewing edit history and impact graphs.
 
 ## Links
 - [Easterite Website](https://easterite.pages.dev/)

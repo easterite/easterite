@@ -10,7 +10,7 @@ export default function PrivacyPage() {
         <div className="py-6">
           <h2 className="text-[20px] font-bold text-(--ink-strong)">1. Scope</h2>
           <p className="mt-2 text-[18px] leading-relaxed text-zinc-400">
-            This Privacy Policy explains how Easterite handles information across the Easterite CLI, MCP server, optional desktop viewer, and the Easterite website.
+            This Privacy Policy explains how Easterite handles information across the Easterite CLI, MCP server, desktop viewer, and the Easterite website.
           </p>
         </div>
 

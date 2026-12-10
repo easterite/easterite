@@ -7,10 +7,6 @@ const FAQS = [
     a: 'No. The MCP server runs locally on your machine and writes receipts to .easterite/runs.jsonl in your repo.',
   },
   {
-    q: 'Do I need the desktop app?',
-    a: 'No. The desktop app is optional. The MCP server works standalone inside your editor or agent.',
-  },
-  {
     q: 'What does each audit check?',
     a: 'It checks the files you changed for common secret patterns, circular imports, duplicate code blocks, and impacted callers.',
   },

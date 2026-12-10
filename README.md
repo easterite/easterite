@@ -39,24 +39,29 @@ Easterite is a single binary with three modes:
 
 ## Install
 
-Run the one-line installer for your OS:
+Installs the MCP server, rules, and skills (same commands as [easterite.pages.dev/download](https://easterite.pages.dev/download)):
 
 **Windows (PowerShell) — tested:**
 ```powershell
-mkdir "$env:USERPROFILE\.agents\bin" -Force; curl.exe -L -o "$env:USERPROFILE\.agents\bin\easterite.exe" "https://github.com/gozajpeg/easterite/releases/latest/download/easterite-windows-x64.exe"; & "$env:USERPROFILE\.agents\bin\easterite.exe" init --yes
+irm https://easterite.pages.dev/install.ps1 | iex
+```
+**Prefer GitHub?**
+```powershell
+irm https://raw.githubusercontent.com/gozajpeg/easterite/main/install.ps1 | iex
 ```
 
-**macOS (`bash`/`zsh`) — not yet tested on macOS:**
+**macOS / Linux (`bash`/`zsh`) — not yet tested:**
 ```bash
-mkdir -p ~/.agents/bin && curl -fsSL -o ~/.agents/bin/easterite "https://github.com/gozajpeg/easterite/releases/latest/download/easterite-macos-universal" && chmod +x ~/.agents/bin/easterite && ~/.agents/bin/easterite init --yes
+curl -fsSL https://easterite.pages.dev/install.sh | sh
 ```
-
-**Linux (`bash`) — not yet tested on Linux:**
+**Prefer GitHub?**
 ```bash
-mkdir -p ~/.agents/bin && curl -fsSL -o ~/.agents/bin/easterite "https://github.com/gozajpeg/easterite/releases/latest/download/easterite-linux-x64" && chmod +x ~/.agents/bin/easterite && ~/.agents/bin/easterite init --yes
+curl -fsSL https://raw.githubusercontent.com/gozajpeg/easterite/main/install.sh | sh
 ```
 
-Once installed, your AI agent calls `audit_changes` after edits, and on Windows a Desktop shortcut (`Easterite`) is created for the optional desktop viewer.
+If the binary is already running (e.g. your IDE has `easterite --mcp` open), close it first — Windows can't overwrite a running `.exe`.
+
+Once installed, your AI agent calls `audit_changes` after edits, and on Windows a Desktop shortcut (`Easterite`) is created for the desktop viewer.
 
 ## Skills
 
