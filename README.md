@@ -7,9 +7,9 @@
       <h1>Easterite</h1>
       <p>Get a receipt for every file your AI agent edits. Checks for secrets, circular imports, near-duplicates, and 2-hop callers (<code>MCP</code> + <code>Tauri</code>).</p>
       <p>
-        <a href="https://github.com/gozajpeg/easterite/actions/workflows/test.yml"><img src="https://github.com/gozajpeg/easterite/actions/workflows/test.yml/badge.svg" alt="CI" /></a>
+        <a href="https://github.com/easterite/easterite/actions/workflows/test.yml"><img src="https://github.com/easterite/easterite/actions/workflows/test.yml/badge.svg" alt="CI" /></a>
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square" alt="license" /></a>
-        <a href="https://github.com/gozajpeg"><img src="https://img.shields.io/badge/author-gozajpeg-blue.svg?style=flat-square" alt="author" /></a>
+        <a href="https://github.com/easterite"><img src="https://img.shields.io/badge/author-easterite-blue.svg?style=flat-square" alt="author" /></a>
       </p>
     </td>
   </tr>
@@ -39,7 +39,7 @@ Easterite is a single binary with three modes:
 
 ## Install
 
-Installs the MCP server, rules, and skills (same commands as [easterite.pages.dev/download](https://easterite.pages.dev/download)):
+Installs the MCP server, rules, skills and the desktop viewer instantly (same commands as [easterite.pages.dev/download](https://easterite.pages.dev/download)):
 
 **Windows (PowerShell) — tested:**
 ```powershell
@@ -47,7 +47,7 @@ irm https://easterite.pages.dev/install.ps1 | iex
 ```
 **Prefer GitHub?**
 ```powershell
-irm https://raw.githubusercontent.com/gozajpeg/easterite/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/easterite/easterite/main/install.ps1 | iex
 ```
 
 **macOS / Linux (`bash`/`zsh`) — not yet tested:**
@@ -56,7 +56,7 @@ curl -fsSL https://easterite.pages.dev/install.sh | sh
 ```
 **Prefer GitHub?**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gozajpeg/easterite/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/easterite/easterite/main/install.sh | sh
 ```
 
 If the binary is already running (e.g. your IDE has `easterite --mcp` open), close it first — Windows can't overwrite a running `.exe`.

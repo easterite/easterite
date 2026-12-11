@@ -8,7 +8,7 @@ export default function Footer({ navigate }) {
         backgroundColor: '#060608', backgroundImage: 'linear-gradient(180deg, #060608 0%, rgba(245, 158, 11, 0.25) 45%, rgba(245, 158, 11, 0.72) 78%, #f59e0b 100%)',
       }}
     >
-            <svg aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-30 mix-blend-soft-light">
+      <svg aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-30 mix-blend-soft-light">
         <rect width="100%" height="100%" filter="url(#amber-grain)" />
       </svg>
       {/* Top: Merged CTA */}
@@ -18,7 +18,7 @@ export default function Footer({ navigate }) {
         </h2>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
-            href="https://github.com/gozajpeg/easterite#install"
+            href="https://github.com/easterite/easterite#install"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-11 items-center gap-2 rounded-full border border-amber-300/40 bg-stone-950/70 px-5 text-[14px] font-medium text-amber-200 backdrop-blur-sm transition-colors hover:border-amber-200/70 hover:bg-stone-950/90"
@@ -53,7 +53,7 @@ export default function Footer({ navigate }) {
           Privacy Policy
         </button>
         <a
-          href="https://github.com/gozajpeg/easterite"
+          href="https://github.com/easterite/easterite"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-white"
@@ -61,7 +61,7 @@ export default function Footer({ navigate }) {
           GitHub
         </a>
         <a
-          href="https://github.com/gozajpeg/easterite/blob/main/LICENSE"
+          href="https://github.com/easterite/easterite/blob/main/LICENSE"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-white"

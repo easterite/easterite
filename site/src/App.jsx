@@ -106,7 +106,7 @@ export default function App() {
                 </button>
               ))}
               <a
-                href="https://github.com/gozajpeg/easterite"
+                href="https://github.com/easterite/easterite"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center gap-1.5 px-2 text-(--ink-muted) hover:text-(--accent-ink) transition-colors"
@@ -162,7 +162,7 @@ export default function App() {
               </button>
             ))}
             <a
-              href="https://github.com/gozajpeg/easterite"
+              href="https://github.com/easterite/easterite"
               target="_blank"
               rel="noopener noreferrer"
               className="flex min-h-11 items-center justify-between rounded-lg px-3 py-2.5 text-sm text-(--ink-muted) hover:text-(--ink-strong)"

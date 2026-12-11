@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $binDir = "$env:USERPROFILE\.agents\bin"
 $binPath = "$binDir\easterite.exe"
-$url = "https://github.com/gozajpeg/easterite/releases/latest/download/easterite-windows-x64.exe"
+$url = "https://github.com/easterite/easterite/releases/latest/download/easterite-windows-x64.exe"
 
 New-Item -ItemType Directory -Force -Path $binDir | Out-Null
 Write-Host "Downloading Easterite..."

@@ -23,7 +23,7 @@ export default function DownloadPage() {
         Download Easterite
       </h1>
       <p className="mt-2 text-[18px] text-(--ink-muted)">
-        Install the MCP server and agent skills with one command.
+        Install the MCP server, agent skills and the desktop viewer with one command.
       </p>
 
       <div className="mt-10">
@@ -70,15 +70,15 @@ export default function DownloadPage() {
           <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#060608] px-4 py-3">
             <code className="overflow-x-auto whitespace-nowrap font-mono text-xs text-zinc-300 sm:text-[13px]">
               {shell === 'unix'
-                ? 'curl -fsSL https://raw.githubusercontent.com/gozajpeg/easterite/main/install.sh | sh'
-                : 'irm https://raw.githubusercontent.com/gozajpeg/easterite/main/install.ps1 | iex'}
+                ? 'curl -fsSL https://raw.githubusercontent.com/easterite/easterite/main/install.sh | sh'
+                : 'irm https://raw.githubusercontent.com/easterite/easterite/main/install.ps1 | iex'}
             </code>
             <button
               type="button"
               onClick={() => {
                 const cmd = shell === 'unix'
-                  ? 'curl -fsSL https://raw.githubusercontent.com/gozajpeg/easterite/main/install.sh | sh'
-                  : 'irm https://raw.githubusercontent.com/gozajpeg/easterite/main/install.ps1 | iex';
+                  ? 'curl -fsSL https://raw.githubusercontent.com/easterite/easterite/main/install.sh | sh'
+                  : 'irm https://raw.githubusercontent.com/easterite/easterite/main/install.ps1 | iex';
                 navigator.clipboard?.writeText(cmd);
                 setCopiedGh(true);
                 setTimeout(() => setCopiedGh(false), 1800);

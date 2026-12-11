@@ -13,7 +13,7 @@ esac
 
 BIN_DIR="$HOME/.agents/bin"
 BIN_PATH="$BIN_DIR/easterite"
-URL="https://github.com/gozajpeg/easterite/releases/latest/download/$ASSET"
+URL="https://github.com/easterite/easterite/releases/latest/download/$ASSET"
 
 mkdir -p "$BIN_DIR"
 echo "Downloading Easterite ($ASSET)..."

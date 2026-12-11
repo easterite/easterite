@@ -63,7 +63,7 @@ function RayInstallCta() {
             }`}
         />
         <a
-          href="https://github.com/gozajpeg/easterite#install"
+          href="https://github.com/easterite/easterite#install"
           target="_blank"
           rel="noopener noreferrer"
           className="relative z-10 inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#141418] px-6 py-2 text-sm font-medium"
@@ -197,47 +197,47 @@ export default function LandingPage() {
     <div className="animate-fade-up flex w-full flex-col">
       <style>{'@keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }'}</style>
       <div className="relative w-full">
-      {/* Pinned 100vh Hero */}
-      <section
-        className="md:sticky md:top-0 z-0 overflow-hidden min-h-screen flex flex-col justify-center bg-[#060608] pt-24 pb-16"
-        style={{ borderColor: 'var(--border-soft)' }}
-      >
-        <LowPolyBackdrop />
-        {/* Full-hero grained amber-500 flood: 0% below 50% scroll, solid #f59e0b at 80% */}
-        <div
-          ref={rayRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 bg-[#f59e0b]"
-          style={{ opacity: 0, visibility: "hidden" }}
+        {/* Pinned 100vh Hero */}
+        <section
+          className="md:sticky md:top-0 z-0 overflow-hidden min-h-screen flex flex-col justify-center bg-[#060608] pt-24 pb-16"
+          style={{ borderColor: 'var(--border-soft)' }}
         >
-          <svg aria-hidden="true" className="hidden md:block h-full w-full opacity-25 mix-blend-soft-light">
-            <rect width="100%" height="100%" filter="url(#amber-grain)" />
-          </svg>
-        </div>
-        <div ref={heroContentRef} className="relative z-10 mx-auto w-full max-w-5xl px-4 sm:px-6 will-change-[opacity]">
-          <div className="flex flex-col items-center text-center">
-            <h1 className="max-w-3xl text-[40px] font-bold tracking-tight text-(--ink-strong) sm:text-[56px] sm:leading-[1.12]">
-              Get a receipt for every file your AI agent edits.
-            </h1>
-            <p style={{ animation: 'hero-in 1200ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both' }} className="mt-4 max-w-2xl mx-auto text-[20px] leading-relaxed text-(--ink-body)">
-              Checks for secrets, circular imports, duplicate code, and which files your change breaks, then logs it all.
-            </p>
-            <div style={{ animation: 'hero-in 1200ms cubic-bezier(0.16, 1, 0.3, 1) 440ms both' }}><RayInstallCta /></div>
+          <LowPolyBackdrop />
+          {/* Full-hero grained amber-500 flood: 0% below 50% scroll, solid #f59e0b at 80% */}
+          <div
+            ref={rayRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 bg-[#f59e0b]"
+            style={{ opacity: 0, visibility: "hidden" }}
+          >
+            <svg aria-hidden="true" className="hidden md:block h-full w-full opacity-25 mix-blend-soft-light">
+              <rect width="100%" height="100%" filter="url(#amber-grain)" />
+            </svg>
           </div>
-        </div>
-      </section>
+          <div ref={heroContentRef} className="relative z-10 mx-auto w-full max-w-5xl px-4 sm:px-6 will-change-[opacity]">
+            <div className="flex flex-col items-center text-center">
+              <h1 className="max-w-3xl text-[40px] font-bold tracking-tight text-(--ink-strong) sm:text-[56px] sm:leading-[1.12]">
+                Get a receipt for every file your AI agent edits.
+              </h1>
+              <p style={{ animation: 'hero-in 1200ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both' }} className="mt-4 max-w-2xl mx-auto text-[20px] leading-relaxed text-(--ink-body)">
+                Checks for secrets, circular imports, duplicate code, and which files your change breaks, then logs it all.
+              </p>
+              <div style={{ animation: 'hero-in 1200ms cubic-bezier(0.16, 1, 0.3, 1) 440ms both' }}><RayInstallCta /></div>
+            </div>
+          </div>
+        </section>
 
-      {/* Curved rising sheet: pins at 10vh (90% scrolled up) while WhySection scrolls inside */}
-      <div ref={sheetRef} className="relative z-10">
-        <div
-          className="md:sticky md:top-[10vh] md:h-[90vh] md:overflow-hidden rounded-t-[40px] sm:rounded-t-[72px] border-t bg-[#060608]"
-          style={{ borderColor: 'var(--border-main)', boxShadow: '0 -24px 60px rgba(0, 0, 0, 0.65)' }}
-        >
-          <div ref={innerRef} className="md:will-change-transform">
-            <WhySection />
+        {/* Curved rising sheet: pins at 10vh (90% scrolled up) while WhySection scrolls inside */}
+        <div ref={sheetRef} className="relative z-10">
+          <div
+            className="md:sticky md:top-[10vh] md:h-[90vh] md:overflow-hidden rounded-t-[40px] sm:rounded-t-[72px] border-t bg-[#060608]"
+            style={{ borderColor: 'var(--border-main)', boxShadow: '0 -24px 60px rgba(0, 0, 0, 0.65)' }}
+          >
+            <div ref={innerRef} className="md:will-change-transform">
+              <WhySection />
+            </div>
           </div>
         </div>
-      </div>
       </div>
       <HowItWorksSection />
       <MustSection />

@@ -9,7 +9,7 @@
 
 ## Links
 - [Easterite Website](https://easterite.pages.dev/)
-- [GitHub Repository](https://github.com/gozajpeg/easterite)
+- [GitHub Repository](https://github.com/easterite/easterite)
 - [Changelog](https://easterite.pages.dev/changelog)
 - [Privacy Policy](https://easterite.pages.dev/privacy)
-- [Apache-2.0 License](https://github.com/gozajpeg/easterite/blob/main/LICENSE)
+- [Apache-2.0 License](https://github.com/easterite/easterite/blob/main/LICENSE)
